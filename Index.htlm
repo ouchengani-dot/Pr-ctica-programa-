@@ -29,3 +29,33 @@
                                                                   </script>
                                                                   </body>
                                                                   </html>
+```<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Contador de incidencias</title>
+      </head>
+      <body>
+        <h1>Incidencias pendientes</h1>
+          <p id="contador" aria-live="polite">0</p>
+
+            <button id="sumar">Añadir incidencia</button>
+              <button id="reiniciar">Reiniciar</button>
+
+                <script>
+                    let pendientes = 0;
+                        const contador = document.querySelector("#contador");
+
+                            document.querySelector("#sumar").addEventListener("click", () => {
+                                  pendientes = pendientes + 1;
+                                        contador.textContent = pendientes;
+                                            });
+
+                                                document.querySelector("#reiniciar").addEventListener("click", () => {
+                                                      pendientes = 0;
+                                                            contador.textContent = pendientes;
+                                                                });
+                                                                  </script>
+                                                                  </body>
+                                                                  </html>
