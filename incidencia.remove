@@ -33,8 +33,7 @@
 
       const boton = document.createElement("button");
       boton.type = "button";
-      boton.textContent = "Marcar como resuelta";
-botón = quitar la instrucción 
+      boton.textContent = "Marcar como resuelta
 
       boton.addEventListener("click", () => {
         titulo.style.textDecoration = "line-through";
@@ -42,7 +41,15 @@ botón = quitar la instrucción
         boton.disabled = true;
       });
 
-      incidencia.append(titulo, " ", boton);
+      const quitar = document.createElement("button");
+quitar.type = "button";
+quitar.textContent = "Quitar";
+
+quitar.addEventListener("click", () => {
+  incidencia.remove();
+});
+
+incidencia.append(titulo, " ", boton, " ", quitar);
       lista.append(incidencia);
       formulario.reset();
       descripcion.focus();
