@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis incidencias</title>
+</head>
+<body>
+  <h1>Mis incidencias</h1>
+
+  <form id="formulario">
+    <label for="descripcion">¿Qué hay que reparar?</label>
+    <input id="descripcion" placeholder="Ej. El grifo gotea" required>
+    <button type="submit">Añadir</button>
+  </form>
+
+  <ul id="lista"></ul>
+
+  <script>
+    const formulario = document.querySelector("#formulario");
+    const descripcion = document.querySelector("#descripcion");
+    const lista = document.querySelector("#lista");
+
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+
+      const texto = descripcion.value.trim();
+      if (!texto) return;
+
+      const incidencia = document.createElement("li");
+      const titulo = document.createElement("span");
+      titulo.textContent = texto;
+
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.textContent = "Marcar como resuelta
+
+      boton.addEventListener("click", () => {
+        titulo.style.textDecoration = "line-through";
+        boton.textContent = "Resuelta";
+        boton.disabled = true;
+      });
+
+      const quitar = document.createElement("button");
+quitar.type = "button";
+quitar.textContent = "Quitar";
+
+quitar.addEventListener("click", () => {
+  incidencia.remove();
+});
+
+incidencia.append(titulo, " ", boton, " ", quitar);
+      lista.append(incidencia);
+      formulario.reset();
+      descripcion.focus();
+    });
+  </script>
+</body>
+</html>
